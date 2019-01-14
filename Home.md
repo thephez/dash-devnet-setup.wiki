@@ -9,7 +9,7 @@ To connect Dash Core to a devnet, you will need the following information:
 1. The `spork address` (Dash address associated with the private key that signs spork messages)
 1. (Optional) The `spork key` (Private key for signing spork messages. Only required if you want to change spork settings from this node)
 
-Once you have this information, create a dash.conf file to use when starting Dash Core in the following format:
+Once you have this information, create a configuration file to use when starting Dash Core in the following format:
 
 ```
 devnet=<devnet name>
@@ -29,7 +29,7 @@ sporkaddr=<address> # Required to verify spork messages
 sporkkey=<private key> # (Optional) Used to modify spork settings from this node
 ```
 
-Example configuration file:
+Example configuration file (devnet-example.conf):
 
 ```
 devnet=example
