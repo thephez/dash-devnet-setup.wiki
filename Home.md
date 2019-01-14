@@ -57,7 +57,7 @@ Example: `/usr/local/bin/dashd -conf=/home/dash/devnet-conf/devnet-example.conf`
 
 Example (Qt): `/usr/local/bin/dash-qt -conf=/home/dash/devnet-conf/devnet-example.conf`
 
-## Using RPC
+## Using JSON-RPC
 
 You can interact with Dash Core via JSON-RPC. A list of the available RPCs can be [found here](https://dash-docs.github.io/en/developer-reference#rpc-summary-table).
 
@@ -67,4 +67,36 @@ You can interact with Dash Core via JSON-RPC. A list of the available RPCs can b
 
 Example: `/usr/local/bin/dash-cli -conf=/home/dash/devnet-conf/devnet-example.conf getinfo`
 
+### Python Example
 
+The following example demonstrates how to retrieve the hash of block at a particular height ([`getblockhash` RPC info](https://dash-docs.github.io/en/developer-reference#getblockhash)):
+
+```
+import requests
+import json
+
+def main():
+    url = "http://localhost:20002"
+    headers = {'content-type': 'application/json'}
+
+    rpc_user = "user"
+    rpc_pass = "pass"
+
+    # Example method
+    payload = {
+        "method": "getblockhash",
+        "params": {
+            "height": 25
+            },
+        "jsonrpc": "2.0",
+        "id": 0,
+    }
+    
+    response = requests.post(
+        url, data=json.dumps(payload), headers=headers, auth=(rpc_user, rpc_pass)).json()
+
+    print(response["result"])
+
+if __name__ == "__main__":
+    main()
+```
