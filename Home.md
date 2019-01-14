@@ -5,7 +5,7 @@ To connect Dash Core to a devnet, you will need the following information:
 
 1. The devnet’s `name`
 1. The `IP address` of a node on the devnet
-1. The `port` of a node on the devnet
+1. The `port` of a node on the devnet (default: 19999)
 1. The `spork address` (Dash address associated with the private key that signs spork messages)
 1. (Optional) The `spork key` (Private key for signing spork messages. Only required if you want to change spork settings from this node)
 
@@ -16,7 +16,7 @@ devnet=<devnet name>
 
 server=1 # Enables RPC
 port=20001
-rpcport=20002 # Required to use RPC
+rpcport=20002 # Required to use RPC (default: 19998)
  
 rpcuser=<username> # Required to use RPC
 rpcpassword=<password> # Required to use RPC
